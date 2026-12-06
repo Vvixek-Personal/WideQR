@@ -38,3 +38,14 @@ WideQR is a lightweight, privacy-first native Android application (Kotlin + Jetp
 - **No Physical Device Testing in Cloud Environment**: Verification in this build environment uses JVM unit tests and Robolectric (`@Config(sdk = [36])`); live Camera2 enumeration on a physical Samsung Galaxy A12 could not be executed in the container because no physical device or ADB emulator is attached.
 - **OEM Firmware Restrictions**: On some budget Android devices (including certain Samsung Galaxy A12 / MediaTek & Exynos firmware builds), the OEM camera HAL restricts the secondary ultra-wide sensor to the preinstalled stock camera app and does not expose it in `CameraManager.getCameraIdList()` or `CameraCharacteristics.physicalCameraIds`.
 - If a device's firmware does not expose the ultra-wide sensor via public Camera2 APIs, Android prohibits third-party apps from opening it without root or proprietary OEM SDKs. In that case, WideQR will honestly display **No ultra-wide camera found** or **Ultra-wide not accessible** and guide the user to **Camera Diagnostics** or **Gallery** scanning rather than faking a wide view or silently using the blurry 1x main camera.
+
+---
+
+## Creator & Brand
+
+**Created and maintained by Vivek Singh**  
+**Glow Labs** — independent software projects and product experiments.
+
+- GitHub: [@Vvixek-Personal](https://github.com/Vvixek-Personal)
+
+© 2026 Vivek Singh · Glow Labs. All rights reserved unless a separate license in this repository states otherwise.
