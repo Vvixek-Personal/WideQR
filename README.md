@@ -1,4 +1,35 @@
-# WideQR — Ultra-Wide Lens QR Scanner & UPI Link Handler
+<div align="center">
+
+# WideQR
+
+### A native Android QR scanner that inspects real ultra-wide camera hardware and reports limitations honestly.
+
+<sub>ANDROID APPLICATION · A project by **Vivek Singh / Glow Labs**</sub>
+
+<br/><br/>
+
+<img src="https://img.shields.io/badge/KOTLIN-ANDROID-7F52FF?style=for-the-badge" alt="KOTLIN ANDROID" />
+<img src="https://img.shields.io/badge/JETPACK-COMPOSE-4285F4?style=for-the-badge" alt="JETPACK COMPOSE" />
+<img src="https://img.shields.io/badge/CAMERA2-HARDWARE-59666C?style=for-the-badge" alt="CAMERA2 HARDWARE" />
+<img src="https://img.shields.io/badge/ML%20KIT-QR%20SCANNING-4285F4?style=for-the-badge" alt="ML KIT QR SCANNING" />
+
+<br/><br/>
+
+<a href="https://github.com/Vvixek-Personal/WideQR"><img src="https://img.shields.io/badge/EXPLORE%20SOURCE-24292F?style=for-the-badge&logo=github&logoColor=white" alt="EXPLORE SOURCE" /></a>
+&nbsp;
+<a href="https://github.com/Vvixek-Personal/WideQR#build-instructions"><img src="https://img.shields.io/badge/GET%20STARTED-2563EB?style=for-the-badge&logo=rocket&logoColor=white" alt="GET STARTED" /></a>
+&nbsp;
+<a href="https://github.com/Vvixek-Personal/WideQR/issues"><img src="https://img.shields.io/badge/ISSUES%20%26%20FEEDBACK-7C3AED?style=for-the-badge&logo=github&logoColor=white" alt="ISSUES & FEEDBACK" /></a>
+&nbsp;
+<a href="https://github.com/Vvixek-Personal"><img src="https://img.shields.io/badge/CONNECT%20WITH%20ME-0F766E?style=for-the-badge&logo=github&logoColor=white" alt="CONNECT WITH ME" /></a>
+
+<br/><br/>
+
+<sub>Created and maintained by **Vivek Singh · Glow Labs**</sub>
+
+</div>
+
+---
 
 WideQR is a lightweight, privacy-first native Android application (Kotlin + Jetpack Compose + Camera2 + local ML Kit QR decoding) built for devices where the main 1x camera suffers from autofocus issues while the physical ultra-wide lens produces sharp images.
 
@@ -41,11 +72,36 @@ WideQR is a lightweight, privacy-first native Android application (Kotlin + Jetp
 
 ---
 
-## Creator & Brand
+---
 
-**Created and maintained by Vivek Singh**  
-**Glow Labs** — independent software projects and product experiments.
+## ✦ Connect with me
 
-- GitHub: [@Vvixek-Personal](https://github.com/Vvixek-Personal)
+<div align="center">
 
-© 2026 Vivek Singh · Glow Labs. All rights reserved unless a separate license in this repository states otherwise.
+<a href="https://github.com/Vvixek-Personal">
+  <img src="https://avatars.githubusercontent.com/u/291766505?v=4" alt="Vivek Singh — GitHub profile avatar" width="112" />
+</a>
+
+### Vivek Singh
+
+**Glow Labs** · Independent software projects and product experiments
+
+<a href="https://github.com/Vvixek-Personal">
+  <img src="https://img.shields.io/badge/GITHUB-@Vvixek-Personal-181717?style=for-the-badge&logo=github&logoColor=white" alt="Visit Vivek Singh on GitHub" />
+</a>
+&nbsp;
+<a href="https://github.com/Vvixek-Personal?tab=repositories">
+  <img src="https://img.shields.io/badge/ALL%20PROJECTS-EXPLORE-4C6EF5?style=for-the-badge&logo=github&logoColor=white" alt="Explore all public repositories" />
+</a>
+
+<br/><br/>
+
+[GitHub Profile](https://github.com/Vvixek-Personal) · [All Repositories](https://github.com/Vvixek-Personal?tab=repositories) · [WideQR Source Code](https://github.com/Vvixek-Personal/WideQR)
+
+<br/>
+
+<sub>Built and maintained by **Vivek Singh · Glow Labs**</sub>
+
+</div>
+
+© 2026 Vivek Singh · Glow Labs.
