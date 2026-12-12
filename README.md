@@ -2,106 +2,129 @@
 
 # WideQR
 
-### A native Android QR scanner that inspects real ultra-wide camera hardware and reports limitations honestly.
+### A QR scanner that checks the actual camera hardware behind the lens.
 
-<sub>ANDROID APPLICATION · A project by **Vivek Singh / Glow Labs**</sub>
-
-<br/><br/>
-
-<img src="https://img.shields.io/badge/KOTLIN-ANDROID-7F52FF?style=for-the-badge" alt="KOTLIN ANDROID" />
-<img src="https://img.shields.io/badge/JETPACK-COMPOSE-4285F4?style=for-the-badge" alt="JETPACK COMPOSE" />
-<img src="https://img.shields.io/badge/CAMERA2-HARDWARE-59666C?style=for-the-badge" alt="CAMERA2 HARDWARE" />
-<img src="https://img.shields.io/badge/ML%20KIT-QR%20SCANNING-4285F4?style=for-the-badge" alt="ML KIT QR SCANNING" />
-
-<br/><br/>
-
-<a href="https://github.com/Vvixek-Personal/WideQR"><img src="https://img.shields.io/badge/EXPLORE%20SOURCE-24292F?style=for-the-badge&logo=github&logoColor=white" alt="EXPLORE SOURCE" /></a>
-&nbsp;
-<a href="https://github.com/Vvixek-Personal/WideQR#build-instructions"><img src="https://img.shields.io/badge/GET%20STARTED-2563EB?style=for-the-badge&logo=rocket&logoColor=white" alt="GET STARTED" /></a>
-&nbsp;
-<a href="https://github.com/Vvixek-Personal/WideQR/issues"><img src="https://img.shields.io/badge/ISSUES%20%26%20FEEDBACK-7C3AED?style=for-the-badge&logo=github&logoColor=white" alt="ISSUES & FEEDBACK" /></a>
-&nbsp;
-<a href="https://github.com/Vvixek-Personal"><img src="https://img.shields.io/badge/CONNECT%20WITH%20ME-0F766E?style=for-the-badge&logo=github&logoColor=white" alt="CONNECT WITH ME" /></a>
-
-<br/><br/>
-
-<sub>Created and maintained by **Vivek Singh · Glow Labs**</sub>
-
-</div>
-
----
-
-WideQR is a lightweight, privacy-first native Android application (Kotlin + Jetpack Compose + Camera2 + local ML Kit QR decoding) built for devices where the main 1x camera suffers from autofocus issues while the physical ultra-wide lens produces sharp images.
-
-## Key Features & Architecture
-
-- **Real Camera2 Hardware Discovery (`camera/`)**:
-  - Enumerates `CameraManager.getCameraIdList()` and API 28+ `CameraCharacteristics.physicalCameraIds` on `LOGICAL_MULTI_CAMERA` devices.
-  - Extracts `LENS_INFO_AVAILABLE_FOCAL_LENGTHS`, `SENSOR_INFO_PHYSICAL_SIZE`, `SCALER_STREAM_CONFIGURATION_MAP`, `CONTROL_AF_AVAILABLE_MODES`, `LENS_INFO_MINIMUM_FOCUS_DISTANCE`, `INFO_SUPPORTED_HARDWARE_LEVEL`, and `FLASH_INFO_AVAILABLE`.
-  - Computes horizontal/vertical/diagonal Field of View (FOV) and an estimated 35mm-equivalent focal length to classify Main, Ultra-Wide, Telephoto, Front, and low-resolution auxiliary sensors (preventing 2MP macro/depth sensors from being misclassified as ultra-wide).
-  - Supports both standalone openable Camera2 IDs and API 28+ logical-camera physical streams (`OutputConfiguration.setPhysicalCameraId`).
-  - **Honest Verification States**: `VERIFIED_ULTRA_WIDE`, `LIKELY_ULTRA_WIDE`, `WIDE_CAMERA_DETECTED_UNVERIFIED`, `ULTRA_WIDE_NOT_ACCESSIBLE`, `NO_ULTRA_WIDE_CAMERA_FOUND`, and `CAMERA_ACCESS_ERROR`.
-  - **Never fakes ultra-wide**: Never uses digital zoom (`0.5x`) or AI upscaling, and never silently switches to a blurry 1x main lens if the ultra-wide lens is unavailable.
-
-- **Local QR Decoding (`scanner/`)**:
-  - Uses bundled ML Kit Barcode Scanning (`com.google.mlkit:barcode-scanning`, `Barcode.FORMAT_QR_CODE` only) with zero network dependency.
-  - Throttled YUV_420_888 `ImageReader` (`maxImages = 2`) with an atomic frame-drop guard for smooth performance on 4 GB RAM phones.
-  - Supports Android Photo Picker (`PickVisualMedia`) for gallery/screenshot QR decoding with memory-safe bitmap downsampling and no broad storage permissions.
-
-- **UPI & Safe Link Inspection (`upi/`, `links/`)**:
-  - Parses `upi://pay?...` URIs (Payee Name, UPI ID, Amount, Currency, Note, Merchant Code, Reference) and launches installed UPI apps via Android's system chooser without altering payment parameters or automating PIN/approval.
-  - Inspects web URLs for suspicious traits (HTTP, `@` userinfo spoofing, Punycode `xn--`, raw IP hosts, non-standard ports, dangerous schemes `javascript:`/`file:`/`intent:`/`data:`).
-  - Optional, user-initiated redirect inspection (`RedirectResolver`) with `followRedirects(false)`, 5s timeouts, max 6 hops, loop detection, `HEAD` with minimal `Range: bytes=0-0` `GET` fallback, and blocking of dangerous redirect schemes.
-
-- **Diagnostics & Settings (`ui/`)**:
-  - Built-in **Camera Diagnostics** screen lists every discovered logical and physical sensor and lets users test live Camera2 previews on each accessible camera directly.
-  - **Settings** provides System / Light / Dark appearance (DataStore), Diagnostics shortcut, and Privacy / About information.
-
-## Build Instructions
-
-1. Open the project in Android Studio (AGP 9.1.1 / Kotlin 2.4.21 / Compile SDK 36 / Min SDK 24) or run Gradle from CLI:
-   - Debug APK: `gradle :app:assembleDebug`
-   - Release APK: `gradle :app:assembleRelease` (configured via signing environment variables `KEYSTORE_PATH`, `STORE_PASSWORD`, `KEY_PASSWORD`)
-   - Unit & Robolectric Tests: `gradle :app:testDebugUnitTest`
-
-## Device Compatibility & Honest Hardware Limitations (Samsung Galaxy A12 & Similar Budget Devices)
-
-- **No Physical Device Testing in Cloud Environment**: Verification in this build environment uses JVM unit tests and Robolectric (`@Config(sdk = [36])`); live Camera2 enumeration on a physical Samsung Galaxy A12 could not be executed in the container because no physical device or ADB emulator is attached.
-- **OEM Firmware Restrictions**: On some budget Android devices (including certain Samsung Galaxy A12 / MediaTek & Exynos firmware builds), the OEM camera HAL restricts the secondary ultra-wide sensor to the preinstalled stock camera app and does not expose it in `CameraManager.getCameraIdList()` or `CameraCharacteristics.physicalCameraIds`.
-- If a device's firmware does not expose the ultra-wide sensor via public Camera2 APIs, Android prohibits third-party apps from opening it without root or proprietary OEM SDKs. In that case, WideQR will honestly display **No ultra-wide camera found** or **Ultra-wide not accessible** and guide the user to **Camera Diagnostics** or **Gallery** scanning rather than faking a wide view or silently using the blurry 1x main camera.
-
----
-
----
-
-## ✦ Connect with me
-
-<div align="center">
-
-<a href="https://github.com/Vvixek-Personal">
-  <img src="https://avatars.githubusercontent.com/u/291766505?v=4" alt="Vivek Singh — GitHub profile avatar" width="112" />
-</a>
-
-### Vivek Singh
-
-**Glow Labs** · Independent software projects and product experiments
-
-<a href="https://github.com/Vvixek-Personal">
-  <img src="https://img.shields.io/badge/GITHUB-@Vvixek-Personal-181717?style=for-the-badge&logo=github&logoColor=white" alt="Visit Vivek Singh on GitHub" />
-</a>
-&nbsp;
-<a href="https://github.com/Vvixek-Personal?tab=repositories">
-  <img src="https://img.shields.io/badge/ALL%20PROJECTS-EXPLORE-4C6EF5?style=for-the-badge&logo=github&logoColor=white" alt="Explore all public repositories" />
-</a>
-
-<br/><br/>
-
-[GitHub Profile](https://github.com/Vvixek-Personal) · [All Repositories](https://github.com/Vvixek-Personal?tab=repositories) · [WideQR Source Code](https://github.com/Vvixek-Personal/WideQR)
+A native Android scanner focused on physical ultra-wide camera discovery, efficient QR decoding and clear scan results.
 
 <br/>
 
-<sub>Built and maintained by **Vivek Singh · Glow Labs**</sub>
+<img src="https://img.shields.io/badge/ANDROID-NATIVE-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android" />
+<img src="https://img.shields.io/badge/KOTLIN-ANDROID-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin" />
+<img src="https://img.shields.io/badge/CAMERA2-HARDWARE-59666C?style=for-the-badge" alt="Camera2" />
+<img src="https://img.shields.io/badge/ML_KIT-QR_SCANNING-4285F4?style=for-the-badge" alt="ML Kit" />
+
+<br/><br/>
+
+<a href="https://github.com/Vvixek-Personal/WideQR"><img src="https://img.shields.io/badge/VIEW-REPOSITORY-161B22?style=for-the-badge&logo=github&logoColor=white" alt="View repository" /></a>
+<a href="https://github.com/Vvixek-Personal/WideQR/issues"><img src="https://img.shields.io/badge/REPORT-AN_ISSUE-E5322D?style=for-the-badge" alt="Report an issue" /></a>
+
+<br/><br/>
+
+**Created by Vivek Singh · Glow Labs**
 
 </div>
+
+---
+
+## Overview
+
+WideQR is a native Android QR scanner built with Kotlin and Jetpack Compose. Its distinguishing part is the camera inspection layer: it queries Android Camera2 characteristics, examines logical multi-camera devices and checks available physical camera IDs instead of assuming that a software zoom setting is a real ultra-wide lens.
+
+The app reports what the device exposes through Android's public camera APIs. Hardware behavior and the availability of an ultra-wide physical camera vary by manufacturer and device.
+
+## Current feature set
+
+- **Camera discovery:** inspect public camera IDs and physical sub-cameras exposed by logical multi-camera devices.
+- **Ultra-wide verification:** evaluate camera characteristics such as focal length, sensor dimensions and hardware information before choosing a lens.
+- **Live QR scanning:** decode QR codes from the camera feed using ML Kit.
+- **Gallery scanning:** submit an image from the device to the QR decoder.
+- **UPI parsing:** recognize UPI payment payloads and surface fields such as payee, amount, currency and note.
+- **Link inspection:** inspect scanned links before opening them.
+- **Safer link opening:** only allow HTTP and HTTPS web links through the browser chooser; unsupported schemes are blocked by the safe-link handler.
+- **Camera diagnostics:** show the camera inspection report and the access/verification state.
+
+## How the ultra-wide check works
+
+1. The app queries Android's CameraManager for the device's camera IDs.
+2. It inspects the camera characteristics available through Camera2.
+3. For logical multi-camera devices, it examines the physical camera IDs exposed by the logical camera.
+4. It compares the reported optical characteristics and evaluates candidate cameras.
+5. It selects a suitable preview and analysis size for the chosen camera when scanning.
+
+A device that does not expose its physical ultra-wide lens through Android's camera APIs may not be selectable by this app. WideQR does not turn a regular camera into a true ultra-wide lens through digital zoom.
+
+## Technology
+
+| Area | Technology |
+| --- | --- |
+| Language | Kotlin |
+| UI | Jetpack Compose and Material 3 |
+| Camera hardware | Android Camera2 |
+| QR decoding | Google ML Kit Barcode Scanning |
+| Async work | Kotlin Coroutines and Flow |
+| Preferences | DataStore |
+| Navigation | Navigation Compose |
+| Tests | JUnit, Robolectric, Compose UI and Android instrumentation |
+
+## Requirements
+
+- Android Studio and Android SDK Platform 36.
+- JDK 17 or a compatible newer Android Studio JDK.
+- Android 7.0 (API 24) or newer.
+- A device with a back camera for live scanning.
+- A physical ultra-wide camera exposed to Android Camera2 for the dedicated ultra-wide path.
+
+The project declares minimum SDK 24 and target SDK 36.
+
+## Build and test
+
+~~~bash
+git clone https://github.com/Vvixek-Personal/WideQR.git
+cd WideQR
+./gradlew assembleDebug
+~~~
+
+On Windows, use:
+
+~~~bat
+gradlew.bat assembleDebug
+~~~
+
+Run local unit tests with:
+
+~~~bash
+./gradlew testDebugUnitTest
+~~~
+
+The debug APK is normally generated under <code>app/build/outputs/apk/debug/</code>.
+
+## Permissions and privacy
+
+WideQR requests camera permission for live scanning. The manifest also declares network access for link-related behavior and app-link handling. A scanned website or payment URI should be reviewed before leaving the app and opening another application.
+
+QR codes can contain untrusted links or payment instructions. Verify the merchant, recipient and amount in your payment application before confirming a transaction. A scan result is not proof that a link or payment request is trustworthy.
+
+## Project structure
+
+~~~text
+app/src/main/java/com/example/
+├── camera/     # Camera discovery, inspection and physical lens selection
+├── links/      # Link inspection, redirect handling and safe opening
+├── models/     # Camera and scan result models
+├── scanner/    # ML Kit QR decoding and scan processing
+├── settings/   # Theme and preference storage
+├── ui/         # Scanner, result, settings and diagnostics screens
+└── upi/        # UPI URI parsing and intent handling
+~~~
+
+## License
+
+No LICENSE file is currently present. All rights remain with the respective copyright holder unless a license is added.
+
+## Creator
+
+**Vivek Singh** · **Glow Labs**
+
+GitHub: [@Vvixek-Personal](https://github.com/Vvixek-Personal)
 
 © 2026 Vivek Singh · Glow Labs.
