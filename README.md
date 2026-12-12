@@ -117,6 +117,17 @@ app/src/main/java/com/example/
 └── upi/        # UPI URI parsing and intent handling
 ~~~
 
+## Automatic Android releases
+
+Every push to `main` triggers [GitHub Actions](.github/workflows/android-release.yml). The workflow builds a versioned debug APK from that source commit, creates a GitHub Release, and attaches the APK automatically.
+
+- **Latest build:** [Download from Releases](https://github.com/Vvixek-Personal/WideQR/releases/latest)
+- **All versions:** [Release history](https://github.com/Vvixek-Personal/WideQR/releases)
+- **Version format:** `vMAJOR.MINOR.PATCH`, starting from the app's current version (1.0) and incrementing for each workflow run.
+- **Release notes:** generated from the commit subjects included in the build.
+
+These are CI-generated debug APKs for testing and direct installation. They are not production-signed Play Store builds. The repository does not currently include the Gradle wrapper script; the CI workflow installs the compatible Gradle distribution itself.
+
 ## License
 
 No LICENSE file is currently present. All rights remain with the respective copyright holder unless a license is added.
