@@ -9,6 +9,11 @@
   <img src="https://img.shields.io/github/issues/Vvixek-Personal/WideQR?style=for-the-badge&logo=github&label=issues" alt="Open issues" />
   <img src="https://img.shields.io/github/last-commit/Vvixek-Personal/WideQR/main?style=for-the-badge&logo=github&label=last%20commit" alt="Last commit" />
   <img src="https://img.shields.io/github/contributors/Vvixek-Personal/WideQR?style=for-the-badge&logo=github&label=contributors" alt="Contributors" />
+
+  <img src="https://img.shields.io/github/repo-size/Vvixek-Personal/WideQR?style=for-the-badge&label=repo%20size" alt="Repository size" />
+  <img src="https://img.shields.io/github/languages/top/Vvixek-Personal/WideQR?style=for-the-badge&label=primary%20language" alt="Primary language" />
+
+  <a href="https://github.com/Vvixek-Personal/WideQR/releases/latest"><img src="https://img.shields.io/github/v/release/Vvixek-Personal/WideQR?style=for-the-badge&label=latest%20release" alt="Latest release" /></a>
 </p>
 <!-- GLOW-LABS-README-HERO:END -->
 
@@ -131,6 +136,14 @@ app/src/main/java/com/example/
 └── upi/        # UPI URI parsing and intent handling
 ~~~
 
+## Latest published Android build
+
+The latest published GitHub release is **v1.0.1**. Download the APK directly: [WideQR-v1.0.1.apk](https://github.com/Vvixek-Personal/WideQR/releases/download/v1.0.1/WideQR-v1.0.1.apk) · [View release notes and history](https://github.com/Vvixek-Personal/WideQR/releases).
+
+This is a CI-generated **debug APK for testing**, not a production-signed Play Store build. Verify the package ID, version code and signing certificate before installing it over an existing app.
+
+
+
 ## Builds and releases
 
 The scheduled Android APK publishing workflow has been removed. Pushes and pull requests do not automatically create or publish a GitHub Release. Previously published releases and their APK assets are unchanged and remain available from the [release history](https://github.com/Vvixek-Personal/WideQR/releases).
@@ -141,10 +154,13 @@ For local testing, build the debug variant from Android Studio or use the reposi
 
 No LICENSE file is currently present. All rights remain with the respective copyright holder unless a license is added.
 
-## Creator
+## Maintainer & project links
 
-**Vivek Singh** · **Glow Labs**
+Built by **Vivek Singh** · **Glow Labs**.
 
-GitHub: [@Vvixek-Personal](https://github.com/Vvixek-Personal)
+- **Repository:** [WideQR](https://github.com/Vvixek-Personal/WideQR)
+- **Issues and feedback:** [Open an issue](https://github.com/Vvixek-Personal/WideQR/issues)
+- **Releases:** [View all releases](https://github.com/Vvixek-Personal/WideQR/releases)
+- **GitHub profile:** [@Vvixek-Personal](https://github.com/Vvixek-Personal)
 
 © 2026 Vivek Singh · Glow Labs.
