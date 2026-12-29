@@ -175,3 +175,21 @@ Maintained by **Vivek Singh** · **Glow Labs**.
 - **GitHub:** [@Vvixek-Personal](https://github.com/Vvixek-Personal)
 - **Studio:** Glow Labs
 
+---
+
+## Additional project notes
+
+
+## QR workflow and reliability notes
+
+### Recommended usage
+
+Choose the intended QR action, provide the content or source supported by that action, review the generated or decoded result, and test the code with a separate camera/scanner before sharing it. A QR image can look correct while still containing an unintended URL or payload, so verify the actual encoded content.
+
+### Input and output checks
+
+Test short and long payloads, URL encoding, Unicode text, whitespace, and invalid or empty input. When exporting an image, verify that the quiet zone, contrast and resolution are sufficient for scanning. Avoid placing decorative elements over the data modules unless the output is tested with multiple scanners.
+
+### Security and privacy
+
+Treat QR codes as links or data containers, not as proof that a destination is safe. Inspect decoded URLs before opening them, and do not encode passwords, access tokens or other secrets in publicly shared codes.
